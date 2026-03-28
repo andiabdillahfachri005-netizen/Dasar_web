@@ -3,117 +3,243 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Pertamaku - Dengan Background Gambar</title>
+    <title>KANDA — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header / Navigasi -->
-    <header>
+    <div class="noise-overlay"></div>
+    <div class="grid-bg"></div>
+    
+    <!-- Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Header -->
+    <header id="header">
         <nav>
-            <div class="logo">✨ MyWebsite</div>
-            <ul>
-                <li><a href="#home">🏠 Beranda</a></li>
-                <li><a href="#about">📖 Tentang</a></li>
-                <li><a href="#skills">💪 Keahlian</a></li>
-                <li><a href="#contact">📞 Kontak</a></li>
+            <div class="logo">
+                <span class="logo-bracket">[</span>
+                <span class="logo-text">KANDA</span>
+                <span class="logo-bracket">]</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-num="00">Beranda</a></li>
+                <li><a href="#about" data-num="01">Tentang</a></li>
+                <li><a href="#skills" data-num="02">Keahlian</a></li>
+                <li><a href="#contact" data-num="03">Kontak</a></li>
             </ul>
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Available for work</span>
+            </div>
         </nav>
     </header>
 
-    <!-- Konten Utama -->
     <main>
+        <!-- HOME -->
         <section id="home">
-            <div class="hero-content">
-                <h1>Selamat Datang di Website Pertamaku!</h1>
-                <p>Belajar membuat website dengan HTML, CSS, dan JavaScript</p>
-                <button id="greetingBtn" class="btn-primary">✨ Klik Saya! ✨</button>
+            <div class="home-inner">
+                <div class="home-tag">
+                    <span>WEB DEVELOPER</span>
+                    <span class="tag-divider">///</span>
+                    <span>MAKASSAR, ID</span>
+                </div>
+                <h1 class="home-title">
+                    <span class="title-line" data-text="SELAMAT">SELAMAT</span>
+                    <span class="title-line italic" data-text="DATANG">DATANG</span>
+                    <span class="title-line" data-text="DI WEBSITE">DI WEBSITE</span>
+                    <span class="title-line accent" data-text="PERTAMAKU">PERTAMAKU</span>
+                </h1>
+                <div class="home-sub">
+                    <p>Belajar membuat website dengan</p>
+                    <div class="tech-stack">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+                <button id="greetingBtn" class="btn-primary">
+                    <span class="btn-label">Klik Saya</span>
+                    <span class="btn-icon">↗</span>
+                </button>
+                <div class="scroll-hint">
+                    <div class="scroll-line"></div>
+                    <span>SCROLL</span>
+                </div>
+            </div>
+            <div class="home-deco">
+                <div class="deco-ring ring-1"></div>
+                <div class="deco-ring ring-2"></div>
+                <div class="deco-ring ring-3"></div>
+                <div class="deco-orb orb-1"></div>
+                <div class="deco-orb orb-2"></div>
+                <div class="floating-code">
+                    <span>&lt;html&gt;</span>
+                    <span>.style {}</span>
+                    <span>() =&gt; {}</span>
+                    <span>const x</span>
+                    <span>&lt;/div&gt;</span>
+                </div>
             </div>
         </section>
 
+        <!-- ABOUT -->
         <section id="about">
-            <div class="container">
-                <h2>Tentang Saya</h2>
-                <div class="about-content">
-                    <div class="about-text">
+            <div class="section-label">
+                <span class="section-num">01</span>
+                <span class="section-name">TENTANG SAYA</span>
+            </div>
+            <div class="about-grid">
+                <div class="about-text-col">
+                    <h2 class="section-title">Seorang developer<br><em>yang sedang tumbuh</em></h2>
+                    <div class="about-paragraphs">
                         <p>Halo! Saya sedang belajar web development dari dasar. Website ini adalah hasil belajar saya menggunakan HTML, CSS, dan JavaScript.</p>
                         <p>Saya sangat antusias untuk terus belajar dan mengembangkan skill di dunia programming, terutama di bidang web development.</p>
-                        <p>Tujuan saya adalah menjadi full-stack developer yang handal dan bisa membuat aplikasi web yang bermanfaat bagi banyak orang.</p>
+                        <p>Tujuan saya adalah menjadi full-stack developer yang handal dan bisa membuat aplikasi web yang bermanfaat.</p>
                     </div>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h3>HTML</h3>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 85%"></div>
+                </div>
+                <div class="about-stats-col">
+                    <div class="stats-header">SKILL LEVEL</div>
+                    <div class="stat-row">
+                        <div class="stat-label">HTML</div>
+                        <div class="stat-bar-wrap">
+                            <div class="stat-bar" data-width="85">
+                                <div class="stat-fill"></div>
                             </div>
+                            <span class="stat-val">85%</span>
                         </div>
-                        <div class="stat">
-                            <h3>CSS</h3>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 75%"></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label">CSS</div>
+                        <div class="stat-bar-wrap">
+                            <div class="stat-bar" data-width="75">
+                                <div class="stat-fill"></div>
                             </div>
+                            <span class="stat-val">75%</span>
                         </div>
-                        <div class="stat">
-                            <h3>JavaScript</h3>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 60%"></div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-label">JAVASCRIPT</div>
+                        <div class="stat-bar-wrap">
+                            <div class="stat-bar" data-width="60">
+                                <div class="stat-fill"></div>
                             </div>
+                            <span class="stat-val">60%</span>
+                        </div>
+                    </div>
+                    <div class="about-numbers">
+                        <div class="num-item">
+                            <span class="big-num">3+</span>
+                            <span class="num-label">Bulan belajar</span>
+                        </div>
+                        <div class="num-item">
+                            <span class="big-num">∞</span>
+                            <span class="num-label">Semangat belajar</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- SKILLS -->
         <section id="skills">
-            <div class="container">
-                <h2>Keahlian Saya</h2>
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <div class="skill-icon">🎨</div>
+            <div class="section-label">
+                <span class="section-num">02</span>
+                <span class="section-name">KEAHLIAN</span>
+            </div>
+            <h2 class="section-title">Apa yang bisa<br><em>saya lakukan</em></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-card-inner">
+                        <div class="skill-num">01</div>
+                        <div class="skill-icon-wrap">🎨</div>
                         <h3>Web Design</h3>
-                        <p>Mendesain tampilan website yang menarik dan responsif</p>
+                        <p>Mendesain tampilan website yang menarik dan responsif dengan aesthetic yang kuat.</p>
+                        <div class="skill-arrow">↗</div>
                     </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">💻</div>
+                </div>
+                <div class="skill-card featured">
+                    <div class="skill-card-inner">
+                        <div class="skill-num">02</div>
+                        <div class="skill-icon-wrap">💻</div>
                         <h3>Frontend Dev</h3>
-                        <p>Membangun antarmuka pengguna dengan HTML, CSS, JS</p>
+                        <p>Membangun antarmuka pengguna yang interaktif dengan HTML, CSS, dan JavaScript modern.</p>
+                        <div class="skill-arrow">↗</div>
                     </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">📱</div>
-                        <h3>Responsive Design</h3>
-                        <p>Membuat website yang nyaman di semua perangkat</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-card-inner">
+                        <div class="skill-num">03</div>
+                        <div class="skill-icon-wrap">📱</div>
+                        <h3>Responsive</h3>
+                        <p>Membuat website yang sempurna di semua ukuran layar, dari mobile hingga desktop.</p>
+                        <div class="skill-arrow">↗</div>
                     </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">🚀</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-card-inner">
+                        <div class="skill-num">04</div>
+                        <div class="skill-icon-wrap">🚀</div>
                         <h3>Performance</h3>
-                        <p>Mengoptimalkan kecepatan loading website</p>
+                        <p>Mengoptimalkan kecepatan loading untuk pengalaman pengguna yang maksimal.</p>
+                        <div class="skill-arrow">↗</div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- CONTACT -->
         <section id="contact">
-            <div class="container">
-                <h2>Hubungi Saya</h2>
-                <div class="contact-wrapper">
-                    <div class="contact-info">
-                        <div class="info-item">
-                            <span class="info-icon">📧</span>
-                            <p>email@example.com</p>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">📱</span>
-                            <p>+62 812 3456 7890</p>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">📍</span>
-                            <p>Jakarta, Indonesia</p>
-                        </div>
+            <div class="section-label">
+                <span class="section-num">03</span>
+                <span class="section-name">KONTAK</span>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <h2 class="section-title">Mari kita<br><em>berkolaborasi</em></h2>
+                    <p class="contact-sub">Punya proyek menarik? Saya siap untuk berdiskusi dan berkerja sama.</p>
+                    <div class="contact-list">
+                        <a class="contact-item" href="#">
+                            <span class="ci-icon">📧</span>
+                            <span class="ci-label">Email</span>
+                            <span class="ci-val">email@example.com</span>
+                            <span class="ci-arrow">↗</span>
+                        </a>
+                        <a class="contact-item" href="#">
+                            <span class="ci-icon">📱</span>
+                            <span class="ci-label">Phone</span>
+                            <span class="ci-val">+62 812 3456 7890</span>
+                            <span class="ci-arrow">↗</span>
+                        </a>
+                        <a class="contact-item" href="#">
+                            <span class="ci-icon">📍</span>
+                            <span class="ci-label">Location</span>
+                            <span class="ci-val">Makassar, Indonesia</span>
+                            <span class="ci-arrow">↗</span>
+                        </a>
                     </div>
+                </div>
+                <div class="contact-right">
                     <form id="contactForm">
-                        <input type="text" id="name" placeholder="Nama Anda" required>
-                        <input type="email" id="email" placeholder="Email Anda" required>
-                        <textarea id="message" placeholder="Pesan Anda" rows="4" required></textarea>
-                        <button type="submit" class="btn-primary">Kirim Pesan ✨</button>
+                        <div class="form-group">
+                            <label>NAMA</label>
+                            <input type="text" id="name" placeholder="Nama lengkap Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label>EMAIL</label>
+                            <input type="email" id="email" placeholder="email@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>PESAN</label>
+                            <textarea id="message" placeholder="Ceritakan proyek Anda..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-label">Kirim Pesan</span>
+                            <span class="btn-icon">↗</span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -121,17 +247,27 @@
     </main>
 
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 Website Pertamaku | Belajar Web Development</p>
-            <div class="social-links">
-                <a href="#" class="social-link">📘</a>
-                <a href="#" class="social-link">🐦</a>
-                <a href="#" class="social-link">📷</a>
-                <a href="#" class="social-link">💼</a>
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="logo">
+                    <span class="logo-bracket">[</span>
+                    <span class="logo-text">KANDA</span>
+                    <span class="logo-bracket">]</span>
+                </span>
+                <p>© 2024 — Belajar Web Development</p>
+            </div>
+            <div class="footer-right">
+                <div class="social-links">
+                    <a href="#" class="social-link">FB</a>
+                    <a href="#" class="social-link">TW</a>
+                    <a href="#" class="social-link">IG</a>
+                    <a href="#" class="social-link">LI</a>
+                </div>
             </div>
         </div>
     </footer>
 
+    <div id="notification-container"></div>
     <script src="script.js"></script>
 </body>
 </html>

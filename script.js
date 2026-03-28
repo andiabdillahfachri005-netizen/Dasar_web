@@ -1,319 +1,149 @@
-// Menunggu hingga DOM selesai dimuat
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // ========== 1. EVENT HANDLER UNTUK TOMBOL GREETING ==========
-    const greetingBtn = document.getElementById('greetingBtn');
-    
-    if (greetingBtn) {
-        greetingBtn.addEventListener('click', function() {
-            const userName = prompt('Halo! Siapa nama Anda?');
-            if (userName && userName.trim() !== '') {
-                // Animasi sukses
-                this.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    this.style.transform = '';
-                }, 200);
-                
-                alert(`Halo ${userName}! Selamat belajar membuat website! 🎉\n\nSemangat terus ya! 💪`);
-                
-                // Mengubah teks tombol
-                this.textContent = `Terima kasih ${userName}! ✨`;
-                
-                // Kembalikan teks setelah 3 detik
-                setTimeout(() => {
-                    this.textContent = '✨ Klik Saya! ✨';
-                }, 3000);
-            } else if (userName === '') {
-                alert('Halo! Senang berkenalan dengan Anda! 😊');
-            }
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ========== CURSOR ==========
+    const cursor = document.getElementById('cursor');
+    const trail = document.getElementById('cursorTrail');
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        trail.style.left = e.clientX + 'px';
+        trail.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button, .skill-card, .contact-item').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.width = '16px';
+            cursor.style.height = '16px';
+            trail.style.width = '48px';
+            trail.style.height = '48px';
         });
-    }
-    
-    // ========== 2. FORM HANDLING ==========
-    const contactForm = document.getElementById('contactForm');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Mengambil nilai dari form
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const message = document.getElementById('message').value.trim();
-            
-            // Validasi sederhana
-            if (!name) {
-                showNotification('Mohon isi nama Anda!', 'error');
-                return;
-            }
-            
-            if (!email) {
-                showNotification('Mohon isi email Anda!', 'error');
-                return;
-            }
-            
-            // Validasi format email sederhana
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                showNotification('Mohon masukkan email yang valid!', 'error');
-                return;
-            }
-            
-            if (!message) {
-                showNotification('Mohon isi pesan Anda!', 'error');
-                return;
-            }
-            
-            // Simulasi pengiriman data
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = 'Mengirim... ✉️';
-            submitBtn.disabled = true;
-            
-            // Simulasi loading
-            setTimeout(() => {
-                showNotification(`Terima kasih ${name}! Pesan Anda telah terkirim.`, 'success');
-                
-                // Reset form
-                contactForm.reset();
-                
-                // Kembalikan tombol
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-            }, 1000);
+        el.addEventListener('mouseleave', () => {
+            cursor.style.width = '';
+            cursor.style.height = '';
+            trail.style.width = '';
+            trail.style.height = '';
         });
-    }
-    
-    // ========== 3. NOTIFICATION SYSTEM ==========
-    function showNotification(message, type = 'success') {
-        // Buat elemen notifikasi
-        const notification = document.createElement('div');
-        notification.textContent = message;
-        notification.style.cssText = `
-            position: fixed;
-            top: 100px;
-            right: 20px;
-            padding: 15px 20px;
-            background: ${type === 'success' ? '#4caf50' : '#f44336'};
-            color: white;
-            border-radius: 10px;
-            z-index: 1000;
-            animation: slideIn 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        `;
-        
-        document.body.appendChild(notification);
-        
-        // Hapus notifikasi setelah 3 detik
-        setTimeout(() => {
-            notification.style.animation = 'slideOut 0.3s ease';
-            setTimeout(() => {
-                notification.remove();
-            }, 300);
-        }, 3000);
-    }
-    
-    // Tambahkan animasi CSS untuk notifikasi
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+    });
+
+    // ========== HEADER HIDE/SHOW ==========
+    let lastScrollTop = 0;
+    const header = document.getElementById('header');
+
+    window.addEventListener('scroll', () => {
+        const st = window.pageYOffset;
+        if (st > lastScrollTop && st > 80) {
+            header.style.top = '-64px';
+        } else {
+            header.style.top = '0';
         }
-        
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-    
-    // ========== 4. SMOOTH SCROLL ==========
-    const navLinks = document.querySelectorAll('nav ul li a');
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
+        lastScrollTop = st;
+    }, { passive: true });
+
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function (e) {
             e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                const headerHeight = document.querySelector('header').offsetHeight;
-                const targetPosition = targetSection.offsetTop - headerHeight;
-                
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
                 window.scrollTo({
-                    top: targetPosition,
+                    top: target.offsetTop - 64,
                     behavior: 'smooth'
                 });
             }
         });
     });
-    
-    // ========== 5. HEADER HIDE/SHOW ON SCROLL ==========
-    let lastScrollTop = 0;
-    const header = document.querySelector('header');
-    
-    window.addEventListener('scroll', function() {
-        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        if (scrollTop > lastScrollTop && scrollTop > 100) {
-            // Scroll ke bawah - sembunyikan header
-            header.style.top = '-80px';
-        } else {
-            // Scroll ke atas - tampilkan header
-            header.style.top = '0';
-        }
-        lastScrollTop = scrollTop;
-    });
-    
-    // ========== 6. EFEK TYPING DI HOME ==========
-    const homeTitle = document.querySelector('#home h1');
-    if (homeTitle) {
-        const originalText = homeTitle.textContent;
-        homeTitle.textContent = '';
-        
-        let i = 0;
-        function typeWriter() {
-            if (i < originalText.length) {
-                homeTitle.textContent += originalText.charAt(i);
-                i++;
-                setTimeout(typeWriter, 80);
-            }
-        }
-        
-        // Jalankan efek typing setelah 500ms
-        setTimeout(typeWriter, 500);
-    }
-    
-    // ========== 7. DARK MODE TOGGLE ==========
-    const darkModeBtn = document.createElement('button');
-    darkModeBtn.textContent = '🌙';
-    darkModeBtn.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 1.2rem;
-        z-index: 1000;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        transition: all 0.3s;
-    `;
-    
-    darkModeBtn.addEventListener('mouseenter', () => {
-        darkModeBtn.style.transform = 'scale(1.1)';
-    });
-    
-    darkModeBtn.addEventListener('mouseleave', () => {
-        darkModeBtn.style.transform = 'scale(1)';
-    });
-    
-    document.body.appendChild(darkModeBtn);
-    
-    let isDarkMode = false;
-    darkModeBtn.addEventListener('click', function() {
-        if (!isDarkMode) {
-            // Dark mode aktif
-            document.body.style.backgroundColor = '#1a1a2e';
-            document.querySelectorAll('section').forEach(section => {
-                if (section.id !== 'home') {
-                    section.style.backgroundColor = 'rgba(22, 33, 62, 0.9)';
-                }
-            });
-            darkModeBtn.textContent = '☀️';
-            darkModeBtn.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
-            showNotification('Dark mode aktif!', 'success');
-            isDarkMode = true;
-        } else {
-            // Light mode (kembali ke background gambar)
-            document.body.style.backgroundColor = '';
-            document.querySelectorAll('section').forEach(section => {
-                section.style.backgroundColor = 'rgba(0, 0, 0, 0.6)';
-            });
-            darkModeBtn.textContent = '🌙';
-            darkModeBtn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
-            showNotification('Light mode aktif!', 'success');
-            isDarkMode = false;
-        }
-    });
-    
-    // ========== 8. ANIMASI PROGRESS BAR ==========
-    const progressBars = document.querySelectorAll('.progress');
-    
-    const observerOptions = {
-        threshold: 0.5
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBar = entry.target;
-                const width = progressBar.style.width;
-                progressBar.style.width = '0';
-                setTimeout(() => {
-                    progressBar.style.width = width;
-                }, 100);
-                observer.unobserve(progressBar);
+
+    // ========== GREETING BUTTON ==========
+    const greetingBtn = document.getElementById('greetingBtn');
+    if (greetingBtn) {
+        greetingBtn.addEventListener('click', function () {
+            const name = prompt('Siapa nama Anda?');
+            if (name && name.trim()) {
+                const label = this.querySelector('.btn-label');
+                label.textContent = `Hai, ${name}! ✦`;
+                showNotification(`Selamat datang, ${name}! Selamat belajar 🎉`, 'success');
+                setTimeout(() => { label.textContent = 'Klik Saya'; }, 4000);
             }
         });
-    }, observerOptions);
-    
-    progressBars.forEach(bar => {
-        observer.observe(bar);
-    });
-    
-    // ========== 9. SCROLL REVEAL ANIMATION ==========
-    const revealElements = document.querySelectorAll('.skill-card, .info-item');
-    
-    const revealObserver = new IntersectionObserver(function(entries) {
+    }
+
+    // ========== FORM ==========
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name) return showNotification('Mohon isi nama Anda', 'error');
+            if (!email || !emailReg.test(email)) return showNotification('Email tidak valid', 'error');
+            if (!message) return showNotification('Mohon isi pesan Anda', 'error');
+
+            const btn = this.querySelector('button[type="submit"]');
+            const label = btn.querySelector('.btn-label');
+            label.textContent = 'Mengirim...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                showNotification(`Pesan terkirim, ${name}! Terima kasih ✦`, 'success');
+                contactForm.reset();
+                label.textContent = 'Kirim Pesan';
+                btn.disabled = false;
+            }, 1200);
+        });
+    }
+
+    // ========== NOTIFICATIONS ==========
+    function showNotification(message, type = 'success') {
+        const container = document.getElementById('notification-container');
+        const el = document.createElement('div');
+        el.className = `notification${type === 'error' ? ' error' : ''}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+            el.style.animation = 'notifOut 0.4s ease forwards';
+            setTimeout(() => el.remove(), 400);
+        }, 3200);
+    }
+
+    // ========== PROGRESS BARS (INTERSECTION) ==========
+    const statBars = document.querySelectorAll('.stat-bar');
+    const barObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                const bar = entry.target;
+                const fill = bar.querySelector('.stat-fill');
+                const width = bar.dataset.width + '%';
+                setTimeout(() => { fill.style.width = width; }, 150);
+                barObserver.unobserve(bar);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    statBars.forEach(bar => barObserver.observe(bar));
+
+    // ========== SCROLL REVEAL ==========
+    const revealEls = document.querySelectorAll(
+        '.skill-card, .contact-item, .about-numbers, .contact-left, .contact-right, .form-group'
+    );
+
+    revealEls.forEach(el => el.classList.add('reveal'));
+
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 60);
                 revealObserver.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
-    
-    revealElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'all 0.5s ease';
-        revealObserver.observe(el);
-    });
-    
-    // ========== 10. CEK FILE GAMBAR ==========
-    function checkImage() {
-        const img = new Image();
-        img.onload = function() {
-            console.log('✅ Background image loaded successfully!');
-        };
-        img.onerror = function() {
-            console.warn('⚠️ Background image not found! Make sure img.1 file exists in the same folder.');
-            console.warn('Tips: Check if the file name is correct and has proper extension (jpg, png, etc.)');
-        };
-        img.src = 'img.1';
-    }
-    
-    checkImage();
-    
-    console.log('🎉 Website loaded successfully! Selamat belajar!');
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    console.log('[KANDA] System online ✦');
 });
